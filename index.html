@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rjez — Digital Marketer, Administrative &amp; Virtual Assistant</title>
-  <meta name="description" content="Clean, minimal portfolio of Rjez — Digital Marketer, Administrative Assistant, and Virtual Assistant. Featuring Cadence, a modern task manager and habit tracker web app." />
-  <meta property="og:title" content="Rjez — Digital Marketer, Administrative &amp; Virtual Assistant" />
-  <meta property="og:description" content="Helping businesses grow online and stay effortlessly organized. Featuring Cadence (task-habit-tracker)." />
+  <title>Rjez, Digital Marketer, Administrative &amp; Virtual Assistant</title>
+  <meta name="description" content="Portfolio of Rjez: Digital Marketer, Administrative Assistant, and Virtual Assistant, featuring Cadence, a local-first task manager and habit tracker." />
+  <meta property="og:title" content="Rjez, Digital Marketer, Administrative &amp; Virtual Assistant" />
+  <meta property="og:description" content="Marketing clarity and calm daily operations. Featuring Cadence (task-habit-tracker)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rjez007.github.io/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -28,59 +28,48 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Rjez Home">
-        <span class="brand-mark" aria-hidden="true">R</span>
-        <span class="brand-name">Rjez<span class="accent-dot">.</span></span>
-      </a>
+      <a href="#top" class="brand" aria-label="Rjez home">Rjez</a>
 
       <nav class="nav" aria-label="Primary">
         <a href="#services">Services</a>
-        <a href="#project">Featured Work</a>
-        <a href="#skills">Tools</a>
-        <a href="#about">About</a>
+        <a href="#cadence">Cadence</a>
+        <a href="#tools">Tools</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <button
-          id="theme-toggle"
-          class="icon-btn"
-          type="button"
-          aria-label="Toggle dark mode"
-          title="Toggle light/dark mode (D)"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+      <div class="header-controls">
+        <div class="segmented" role="radiogroup" aria-label="Color theme">
+          <button
+            type="button"
+            class="segmented-option"
+            role="radio"
+            aria-checked="true"
+            data-theme-choice="light"
+          >Light</button>
+          <button
+            type="button"
+            class="segmented-option"
+            role="radio"
+            aria-checked="false"
+            data-theme-choice="dark"
+          >Dark</button>
+        </div>
 
         <button
           id="menu-toggle"
-          class="icon-btn menu-btn"
+          class="menu-toggle"
           type="button"
-          aria-label="Open menu"
+          aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav"
         >
-          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -88,397 +77,224 @@
       </div>
     </div>
 
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="container mobile-nav-inner">
         <a href="#services">Services</a>
-        <a href="#project">Featured Work</a>
-        <a href="#skills">Tools</a>
-        <a href="#about">About</a>
+        <a href="#cadence">Cadence</a>
+        <a href="#tools">Tools</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: centered monumental display type + wide interactive stage -->
     <section id="top" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            Available for remote &amp; freelance opportunities
-          </div>
+      <div class="container hero-inner">
+        <h1 class="hero-title">Marketing clarity and calm daily operations</h1>
+        <p class="hero-copy">
+          Rjez is a Digital Marketer, Administrative Assistant, and Virtual Assistant helping remote teams stay visible and organized.
+        </p>
+        <div class="hero-action">
+          <a href="#contact" class="btn-primary">Start a conversation</a>
+        </div>
+      </div>
 
-          <h1 class="hero-title">
-            Helping businesses grow online and stay <span class="text-accent">effortlessly organized.</span>
-          </h1>
-
-          <div class="role-tags" aria-label="Roles">
-            <span>Digital Marketer</span>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <span>Administrative Assistant</span>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <span>Virtual Assistant</span>
-          </div>
-
-          <p class="hero-subtitle">
-            I combine practical digital marketing with dependable administrative and executive support — turning busy workflows into clear systems so founders and teams can focus on high-impact work.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              Get in Touch
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
-            <a href="#project" class="btn btn-secondary">View Featured Project</a>
-            <div class="hero-socials">
-              <a
-                href="https://www.linkedin.com/in/rjez007/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="LinkedIn profile"
-                title="LinkedIn"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
-                </svg>
-              </a>
-              <a
-                href="https://github.com/rjez007"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="GitHub profile"
-                title="GitHub"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
-                </svg>
-              </a>
+      <div class="container hero-stage-wrap">
+        <div class="hero-stage" aria-label="Interactive preview of Rjez's Cadence task and habit tracker">
+          <div class="stage-bar">
+            <span class="stage-title">Cadence interactive preview</span>
+            <div class="segmented" role="tablist" aria-label="Cadence preview view">
+              <button type="button" class="segmented-option" role="tab" aria-selected="true" data-stage-tab="tasks">Focus tasks</button>
+              <button type="button" class="segmented-option" role="tab" aria-selected="false" data-stage-tab="habits">Habit streak</button>
             </div>
           </div>
-        </div>
 
-        <div class="highlights-strip" aria-label="Key pillars">
-          <div class="highlight-item">
-            <span class="highlight-label">01 / Growth</span>
-            <p>Content planning, social media execution, email campaigns &amp; analytics reporting.</p>
+          <div class="stage-panel" data-stage-panel="tasks">
+            <ul class="stage-list" id="demo-task-list">
+              <li>
+                <label class="task-toggle">
+                  <input type="checkbox" checked />
+                  <span class="task-text">Publish weekly LinkedIn and newsletter schedule</span>
+                  <span class="task-meta">Marketing</span>
+                </label>
+              </li>
+              <li>
+                <label class="task-toggle">
+                  <input type="checkbox" />
+                  <span class="task-text">Organize executive calendar and meeting briefs for Thursday</span>
+                  <span class="task-meta">Admin</span>
+                </label>
+              </li>
+              <li>
+                <label class="task-toggle">
+                  <input type="checkbox" />
+                  <span class="task-text">Compile monthly campaign analytics and client summary</span>
+                  <span class="task-meta">Today</span>
+                </label>
+              </li>
+            </ul>
+            <div class="stage-footer">
+              <span class="stage-summary" id="demo-task-summary">1 of 3 completed</span>
+              <a href="https://rjez007.github.io/task-habit-tracker/" target="_blank" rel="noopener noreferrer" class="text-link">Open full Cadence app &nearr;</a>
+            </div>
           </div>
-          <div class="highlight-item">
-            <span class="highlight-label">02 / Operations</span>
-            <p>Inbox &amp; calendar management, clean documentation, spreadsheets &amp; SOPs.</p>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-label">03 / Systems</span>
-            <p>Proactive virtual support backed by modern productivity tools &amp; custom web trackers.</p>
+
+          <div class="stage-panel" data-stage-panel="habits" hidden>
+            <div class="heatmap-head">
+              <span class="stage-summary" id="demo-habit-summary">Click any day to log activity</span>
+              <span class="stage-summary tabular" id="demo-streak-count">14-day active streak</span>
+            </div>
+            <div class="heatmap-grid" id="preview-heatmap" role="group" aria-label="16-week habit activity grid"></div>
+            <div class="stage-footer">
+              <span class="stage-summary">16-week contribution view</span>
+              <a href="https://rjez007.github.io/task-habit-tracker/" target="_blank" rel="noopener noreferrer" class="text-link">Open full Cadence app &nearr;</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services -->
+    <!-- Services: asymmetric editorial ledger -->
     <section id="services" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Services</span>
-          <h2>Focused support across marketing &amp; operations</h2>
-          <p>Flexible, detail-oriented assistance tailored to solo founders, small businesses, and remote teams.</p>
+        <div class="section-head">
+          <h2>Focused support across marketing and administration</h2>
+          <p class="section-intro">
+            Dependable remote execution for founders, small businesses, and growing teams who want consistent output without micromanagement.
+          </p>
         </div>
 
-        <div class="services-grid">
-          <article class="card service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"></path>
-                <path d="m19 9-5 5-4-4-3 3"></path>
-              </svg>
+        <div class="ledger">
+          <article class="ledger-row">
+            <div class="ledger-lead">
+              <h3>Digital marketing</h3>
+              <p>Keep your brand consistent across channels with structured planning and clear reporting.</p>
             </div>
-            <h3>Digital Marketing</h3>
-            <p class="card-desc">Consistent brand presence and measurable campaigns that turn attention into engagement.</p>
-            <ul class="check-list">
-              <li>Social media content calendars, scheduling &amp; community management</li>
-              <li>Email marketing setup, newsletter drafting &amp; audience segmentation</li>
-              <li>SEO basics, copy editing &amp; visual asset creation in Canva</li>
-              <li>Campaign tracking &amp; clear monthly performance summaries</li>
+            <ul class="ledger-list">
+              <li>Social media content calendars, scheduling, and audience engagement</li>
+              <li>Email campaign drafting, newsletter setup, and list segmentation</li>
+              <li>SEO basics, copy editing, and visual assets in Canva</li>
+              <li>Campaign tracking with concise monthly performance summaries</li>
             </ul>
           </article>
 
-          <article class="card service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-                <path d="m9 16 2 2 4-4"></path>
-              </svg>
+          <article class="ledger-row">
+            <div class="ledger-lead">
+              <h3>Administrative assistance</h3>
+              <p>Bring order to daily back-office operations so documents, calendars, and records stay current.</p>
             </div>
-            <h3>Administrative Assistance</h3>
-            <p class="card-desc">Structured back-office execution that keeps documents, schedules, and records spotless.</p>
-            <ul class="check-list">
-              <li>Inbox organization, priority triage &amp; timely correspondence</li>
-              <li>Calendar coordination, meeting agendas &amp; concise follow-up notes</li>
-              <li>Data entry, spreadsheet hygiene &amp; cloud file architecture</li>
-              <li>SOP documentation, templates &amp; recurring operational checklists</li>
+            <ul class="ledger-list">
+              <li>Inbox organization, priority triage, and timely correspondence</li>
+              <li>Calendar coordination, meeting agendas, and follow-up notes</li>
+              <li>Spreadsheet cleanup, data entry, and cloud file architecture</li>
+              <li>Standard operating procedures and repeatable checklists</li>
             </ul>
           </article>
 
-          <article class="card service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
+          <article class="ledger-row">
+            <div class="ledger-lead">
+              <h3>Virtual assistance</h3>
+              <p>Stay ahead of recurring deadlines with proactive remote coordination and research.</p>
             </div>
-            <h3>Virtual Assistance</h3>
-            <p class="card-desc">Reliable day-to-day remote support that anticipates needs and keeps projects moving.</p>
-            <ul class="check-list">
-              <li>Executive task tracking, reminders &amp; deadline coordination</li>
-              <li>Online research, competitor briefs &amp; vendor sourcing</li>
-              <li>Client onboarding workflows &amp; CRM database updates</li>
-              <li>Workspace setup across Notion, Trello, Asana &amp; Google Workspace</li>
+            <ul class="ledger-list">
+              <li>Daily task tracking, reminders, and cross-team follow-through</li>
+              <li>Market research, vendor sourcing, and concise executive briefs</li>
+              <li>Client onboarding steps and CRM record updates</li>
+              <li>Workspace setup across Notion, Asana, Trello, and Google Workspace</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Featured Project -->
-    <section id="project" class="section section-alt">
+    <!-- Featured Project: Cadence -->
+    <section id="cadence" class="section section-tinted">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Featured Project</span>
-          <h2>Building practical productivity tools</h2>
-          <p>Beyond client operations, I design and ship clean web tools to solve everyday organization and habit-building challenges.</p>
-        </div>
-
-        <article class="project-showcase">
-          <div class="project-info">
-            <div class="project-badges">
-              <span class="badge badge-accent">Live Web App</span>
-              <span class="badge">React &middot; TypeScript &middot; Vite</span>
-            </div>
-
-            <h3>Cadence &mdash; Task Manager &amp; Habit Tracker</h3>
-            <p class="project-desc">
-              A clean, local-first task manager and habit tracker designed for daily clarity. Track prioritized tasks with subtasks, build consistent routines with streak analytics and a 16-week activity heatmap, and keep complete ownership of your data with instant JSON backup.
-            </p>
-
-            <ul class="project-features">
-              <li>
-                <strong>Overview Dashboard:</strong> Daily habit progress ring, open/overdue task counts, 14-day completion chart &amp; 7-day consistency score.
-              </li>
-              <li>
-                <strong>Task Manager:</strong> Quick-add bar, subtasks, custom categories, relative due-date badges, smart sorting &amp; undoable actions.
-              </li>
-              <li>
-                <strong>Habit Tracker:</strong> Rolling 7-day check-in grid, streak tracking, and an interactive 16-week contribution heatmap.
-              </li>
-              <li>
-                <strong>Privacy &amp; Ergonomics:</strong> Local-first storage with JSON export/import, light/dark themes, and keyboard shortcuts.
-              </li>
-            </ul>
-
-            <div class="project-actions">
-              <a
-                href="https://rjez007.github.io/task-habit-tracker/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                Launch Live App
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-              <a
-                href="https://github.com/rjez007/task-habit-tracker"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                View Source Code
-              </a>
-            </div>
-          </div>
-
-          <div class="project-preview" aria-label="Visual preview of Cadence app interface">
-            <div class="browser-frame">
-              <div class="browser-bar">
-                <div class="browser-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="browser-url">rjez007.github.io/task-habit-tracker</div>
-              </div>
-
-              <div class="mockup-body">
-                <div class="mockup-top">
-                  <div class="mockup-brand">
-                    <span class="mockup-logo">C</span>
-                    <div>
-                      <div class="mockup-title">Cadence</div>
-                      <div class="mockup-sub">Daily Overview</div>
-                    </div>
-                  </div>
-                  <span class="mockup-pill">14-day streak</span>
-                </div>
-
-                <div class="mockup-metrics">
-                  <div class="metric-box">
-                    <div class="ring-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 36 36" class="progress-ring">
-                        <circle cx="18" cy="18" r="15" class="ring-bg"></circle>
-                        <circle cx="18" cy="18" r="15" class="ring-fill"></circle>
-                      </svg>
-                      <span class="ring-val">86%</span>
-                    </div>
-                    <div class="metric-text">
-                      <span class="metric-k">Today's Habits</span>
-                      <span class="metric-v">6 of 7 done</span>
-                    </div>
-                  </div>
-                  <div class="metric-box compact">
-                    <span class="metric-k">Focus Tasks</span>
-                    <span class="metric-big">4</span>
-                    <span class="metric-note">2 due today</span>
-                  </div>
-                </div>
-
-                <div class="mockup-panel">
-                  <div class="panel-head">
-                    <span>Focus Tasks</span>
-                    <span class="panel-meta">Active</span>
-                  </div>
-                  <div class="task-row done">
-                    <span class="check checked" aria-hidden="true"></span>
-                    <span class="task-label">Schedule weekly social content</span>
-                    <span class="tag tag-teal">Marketing</span>
-                  </div>
-                  <div class="task-row">
-                    <span class="check" aria-hidden="true"></span>
-                    <span class="task-label">Prepare Q4 client analytics summary</span>
-                    <span class="tag tag-amber">Today</span>
-                  </div>
-                  <div class="task-row">
-                    <span class="check" aria-hidden="true"></span>
-                    <span class="task-label">Update SOP onboarding checklist</span>
-                    <span class="tag">Admin</span>
-                  </div>
-                </div>
-
-                <div class="mockup-panel">
-                  <div class="panel-head">
-                    <span>Activity Heatmap</span>
-                    <span class="panel-meta">Last 16 weeks</span>
-                  </div>
-                  <div class="heatmap-grid" id="preview-heatmap" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Tools & Skills -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Tools &amp; Skills</span>
-          <h2>Modern stack for smooth collaboration</h2>
-          <p>Comfortable stepping into existing workflows or helping set up lightweight systems from scratch.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="card skill-group">
-            <h3>Marketing &amp; Content</h3>
-            <div class="pill-list">
-              <span>Social Media Management</span>
-              <span>Canva</span>
-              <span>Content Calendars</span>
-              <span>Email Campaigns</span>
-              <span>Copywriting &amp; Editing</span>
-              <span>SEO Fundamentals</span>
-              <span>Google Analytics</span>
-              <span>Meta Business Suite</span>
-            </div>
-          </div>
-
-          <div class="card skill-group">
-            <h3>Admin &amp; Operations</h3>
-            <div class="pill-list">
-              <span>Google Workspace</span>
-              <span>Microsoft 365</span>
-              <span>Notion</span>
-              <span>Asana</span>
-              <span>Trello</span>
-              <span>Slack</span>
-              <span>Zoom</span>
-              <span>Inbox &amp; Calendar Triage</span>
-              <span>SOP Documentation</span>
-              <span>Data Organization</span>
-            </div>
-          </div>
-
-          <div class="card skill-group">
-            <h3>Technical &amp; Workflow</h3>
-            <div class="pill-list">
-              <span>Spreadsheets &amp; Reporting</span>
-              <span>CRM Hygiene</span>
-              <span>HTML &amp; CSS</span>
-              <span>React &amp; TypeScript</span>
-              <span>Git &amp; GitHub</span>
-              <span>GitHub Pages</span>
-              <span>Workflow Automation</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About / Working Style -->
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-copy">
-            <span class="eyebrow">About</span>
-            <h2>Structured thinking meets dependable execution</h2>
+        <div class="cadence-layout">
+          <div class="cadence-copy">
+            <h2>Cadence, a local-first task and habit tracker</h2>
             <p>
-              Great marketing only scales when operations behind it stay organized. I bring a calm, detail-oriented approach to both sides — helping businesses maintain a consistent online presence while keeping inboxes, calendars, documents, and recurring tasks running smoothly.
+              I built Cadence to solve my own daily planning workflow: one fast workspace for prioritized tasks, subtasks, and visual habit streaks. It runs directly in the browser with React and TypeScript, stores everything locally for full privacy, and exports clean JSON backups in one click. You can inspect the <a href="https://github.com/rjez007/task-habit-tracker" target="_blank" rel="noopener noreferrer" class="text-link">source code on GitHub</a>.
             </p>
-            <p>
-              Whether I'm coordinating a content calendar, tidying up a workspace, or building a custom tracker like Cadence, my focus is always the same: clarity, consistency, and zero dropped balls.
-            </p>
+            <div class="section-action">
+              <a href="https://rjez007.github.io/task-habit-tracker/" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Cadence</a>
+            </div>
+          </div>
+
+          <div class="cadence-details">
+            <div class="detail-row">
+              <h3>Overview dashboard</h3>
+              <p>Track today's habit progress ring, open or overdue tasks, a 14-day completion chart, and a 7-day consistency score at a glance.</p>
+            </div>
+            <div class="detail-row">
+              <h3>Structured task management</h3>
+              <p>Add tasks inline with priority, category, subtasks, and relative due dates, backed by smart filters and undoable delete actions.</p>
+            </div>
+            <div class="detail-row">
+              <h3>Visual habit streaks</h3>
+              <p>Check in across a rolling 7-day grid and review 16 weeks of consistency on an interactive contribution heatmap.</p>
+            </div>
+            <div class="detail-row">
+              <h3>Fast keyboard workflow</h3>
+              <p>Switch views, add tasks or habits, and toggle light or dark mode without leaving the keyboard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools & Working Style -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="tools-header">
+          <h2>Tools and daily working style</h2>
+          <div class="segmented" role="tablist" aria-label="Tool categories">
+            <button type="button" class="segmented-option" role="tab" aria-selected="true" data-tool-tab="marketing">Marketing</button>
+            <button type="button" class="segmented-option" role="tab" aria-selected="false" data-tool-tab="admin">Administration</button>
+            <button type="button" class="segmented-option" role="tab" aria-selected="false" data-tool-tab="technical">Technical</button>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tools-panel-wrap">
+            <ul class="tools-list" data-tool-panel="marketing">
+              <li><strong>Canva</strong><span>Social graphics, decks, and branded templates</span></li>
+              <li><strong>Meta Business Suite</strong><span>Content scheduling and page insights</span></li>
+              <li><strong>Google Analytics</strong><span>Traffic monitoring and campaign summaries</span></li>
+              <li><strong>Email marketing</strong><span>Newsletter layout, copy, and list hygiene</span></li>
+              <li><strong>SEO fundamentals</strong><span>On-page copy structure and keyword briefs</span></li>
+            </ul>
+
+            <ul class="tools-list" data-tool-panel="admin" hidden>
+              <li><strong>Google Workspace</strong><span>Gmail triage, Calendar, Docs, Sheets, and Drive</span></li>
+              <li><strong>Microsoft 365</strong><span>Outlook, Excel reporting, Word, and Teams</span></li>
+              <li><strong>Notion, Asana &amp; Trello</strong><span>Project boards, SOP hubs, and recurring tasks</span></li>
+              <li><strong>Slack &amp; Zoom</strong><span>Async updates, meeting prep, and action notes</span></li>
+              <li><strong>CRM hygiene</strong><span>Lead logging, onboarding checklists, and clean records</span></li>
+            </ul>
+
+            <ul class="tools-list" data-tool-panel="technical" hidden>
+              <li><strong>React &amp; TypeScript</strong><span>Building lightweight productivity web apps</span></li>
+              <li><strong>HTML &amp; CSS</strong><span>Clean responsive pages and email-ready layouts</span></li>
+              <li><strong>Git &amp; GitHub Pages</strong><span>Versioned documentation and static publishing</span></li>
+              <li><strong>Spreadsheets</strong><span>Formulas, trackers, and clean monthly dashboards</span></li>
+              <li><strong>Workflow automation</strong><span>Repeatable templates and local-first backups</span></li>
+            </ul>
           </div>
 
           <div class="principles">
-            <div class="principle-item">
-              <span class="principle-num">01</span>
-              <div>
-                <h3>Clear, proactive communication</h3>
-                <p>Concise status updates, documented decisions, and early flags before small details become bottlenecks.</p>
-              </div>
+            <div class="principle">
+              <h3>Clear, proactive updates</h3>
+              <p>Concise check-ins, documented decisions, and early flags before minor details turn into delays.</p>
             </div>
-            <div class="principle-item">
-              <span class="principle-num">02</span>
-              <div>
-                <h3>Systems over guesswork</h3>
-                <p>Repeatable checklists, clean folder structures, and organized trackers that make handoffs effortless.</p>
-              </div>
+            <div class="principle">
+              <h3>Systems over guesswork</h3>
+              <p>Clean folder trees, repeatable checklists, and shared trackers that make handoffs straightforward.</p>
             </div>
-            <div class="principle-item">
-              <span class="principle-num">03</span>
-              <div>
-                <h3>Reliable follow-through</h3>
-                <p>Deadlines respected, details double-checked, and tasks carried cleanly across the finish line.</p>
-              </div>
+            <div class="principle">
+              <h3>Dependable follow-through</h3>
+              <p>Deadlines respected, details double-checked, and recurring work finished without reminders.</p>
             </div>
           </div>
         </div>
@@ -486,46 +302,22 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-card">
-          <span class="eyebrow">Contact</span>
-          <h2>Let's work together</h2>
-          <p>
-            Looking for a dependable Digital Marketer, Administrative Assistant, or Virtual Assistant? Reach out via email or connect on LinkedIn — I'd love to hear about your goals.
-          </p>
+    <section id="contact" class="section section-tinted">
+      <div class="container contact-inner">
+        <h2>Ready to hand off the busywork?</h2>
+        <p class="contact-copy">
+          Available for remote roles, ongoing retainer support, and freelance projects in digital marketing, administration, and virtual assistance.
+        </p>
 
-          <div class="contact-actions">
-            <a href="mailto:rjezmark@gmail.com" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-              rjezmark@gmail.com
-            </a>
+        <div class="contact-primary">
+          <a href="mailto:rjezmark@gmail.com" class="btn-primary">Email rjezmark@gmail.com</a>
+        </div>
 
-            <button id="copy-email" type="button" class="btn btn-secondary" data-email="rjezmark@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <span id="copy-email-label">Copy Email</span>
-            </button>
-          </div>
-
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/rjez007/" target="_blank" rel="noopener noreferrer">
-              LinkedIn &nearr;
-            </a>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <a href="https://github.com/rjez007" target="_blank" rel="noopener noreferrer">
-              GitHub &nearr;
-            </a>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <a href="https://rjez007.github.io/task-habit-tracker/" target="_blank" rel="noopener noreferrer">
-              Cadence App &nearr;
-            </a>
-          </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/rjez007/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn &nearr;</a>
+          <a href="https://github.com/rjez007" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &nearr;</a>
+          <a href="https://rjez007.github.io/task-habit-tracker/" target="_blank" rel="noopener noreferrer" class="text-link">Cadence App &nearr;</a>
+          <button type="button" id="copy-email" class="text-action" data-email="rjezmark@gmail.com">Copy email address</button>
         </div>
       </div>
     </section>
@@ -533,8 +325,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">2026</span> Rjez. Built cleanly &amp; hosted on GitHub Pages.</p>
-      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      <p>&copy; <span id="year">2026</span> Rjez</p>
+      <a href="#top" class="text-link">Back to top &uarr;</a>
     </div>
   </footer>
 

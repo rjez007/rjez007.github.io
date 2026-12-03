@@ -1,25 +1,31 @@
 (function () {
   var THEME_KEY = 'portfolio-theme';
   var root = document.documentElement;
-  var themeToggle = document.getElementById('theme-toggle');
+  var header = document.getElementById('site-header');
+  var themeRadios = document.querySelectorAll('[data-theme-choice]');
   var menuToggle = document.getElementById('menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
   var copyBtn = document.getElementById('copy-email');
-  var copyLabel = document.getElementById('copy-email-label');
   var yearEl = document.getElementById('year');
 
+  /* Header surface separation on scroll */
+  function syncHeader() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  /* Light / Dark theme segmented control */
   function getTheme() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   function setTheme(theme, persist) {
     root.setAttribute('data-theme', theme);
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        'aria-label',
-        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-      );
-    }
+    themeRadios.forEach(function (btn) {
+      btn.setAttribute('aria-checked', String(btn.getAttribute('data-theme-choice') === theme));
+    });
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);
@@ -27,18 +33,18 @@
     }
   }
 
-  function toggleTheme() {
-    setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
-  }
-
-  // Sync aria-label with initial theme
   setTheme(getTheme(), false);
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', toggleTheme);
-  }
+  themeRadios.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var choice = btn.getAttribute('data-theme-choice');
+      if (choice === 'light' || choice === 'dark') {
+        setTheme(choice, true);
+      }
+    });
+  });
 
-  // Keyboard shortcut: press 'D' (outside inputs) to toggle light/dark mode
+  /* Keyboard shortcut: D toggles theme outside text inputs */
   document.addEventListener('keydown', function (event) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     var tag = event.target && event.target.tagName;
@@ -46,11 +52,10 @@
       return;
     }
     if (event.key === 'd' || event.key === 'D') {
-      toggleTheme();
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
     }
   });
 
-  // Follow OS theme changes if user hasn't explicitly chosen one
   var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   if (mediaQuery && mediaQuery.addEventListener) {
     mediaQuery.addEventListener('change', function (e) {
@@ -62,7 +67,7 @@
     });
   }
 
-  // Mobile navigation toggle
+  /* Mobile navigation */
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', function () {
       var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
@@ -78,8 +83,89 @@
     });
   }
 
-  // Copy email button
-  if (copyBtn && copyLabel) {
+  /* Interactive Cadence preview stage tabs */
+  var stageTabs = document.querySelectorAll('[data-stage-tab]');
+  var stagePanels = document.querySelectorAll('[data-stage-panel]');
+  stageTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-stage-tab');
+      stageTabs.forEach(function (t) {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      stagePanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-stage-panel') !== target;
+      });
+    });
+  });
+
+  /* Interactive Focus Tasks counter */
+  var taskList = document.getElementById('demo-task-list');
+  var taskSummary = document.getElementById('demo-task-summary');
+  function updateTaskSummary() {
+    if (!taskList || !taskSummary) return;
+    var inputs = taskList.querySelectorAll('input[type="checkbox"]');
+    var done = 0;
+    inputs.forEach(function (cb) {
+      if (cb.checked) done += 1;
+    });
+    taskSummary.textContent = done + ' of ' + inputs.length + ' completed';
+  }
+  if (taskList) {
+    taskList.addEventListener('change', updateTaskSummary);
+    updateTaskSummary();
+  }
+
+  /* Interactive 16x4 Habit Heatmap */
+  var heatmapEl = document.getElementById('preview-heatmap');
+  var streakEl = document.getElementById('demo-streak-count');
+  if (heatmapEl) {
+    var pattern = [
+      1, 2, 0, 3, 2, 1, 4, 3, 2, 0, 1, 3, 4, 3, 2, 4,
+      2, 3, 2, 1, 4, 3, 2, 1, 3, 4, 2, 2, 3, 4, 3, 3,
+      0, 1, 3, 4, 3, 2, 1, 3, 4, 3, 1, 2, 4, 3, 4, 4,
+      2, 2, 4, 3, 2, 3, 4, 2, 1, 3, 4, 3, 2, 4, 3, 4
+    ];
+    var activeDays = pattern.filter(function (v) { return v > 0; }).length;
+    var frag = document.createDocumentFragment();
+    pattern.forEach(function (level, idx) {
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'heat-cell';
+      cell.setAttribute('data-level', String(level));
+      cell.setAttribute('aria-label', 'Day ' + (idx + 1) + ', intensity ' + level + ' of 4');
+      cell.addEventListener('click', function () {
+        var current = Number(cell.getAttribute('data-level') || '0');
+        var next = (current + 1) % 5;
+        if (current === 0 && next > 0) activeDays += 1;
+        if (current > 0 && next === 0) activeDays -= 1;
+        cell.setAttribute('data-level', String(next));
+        cell.setAttribute('aria-label', 'Day ' + (idx + 1) + ', intensity ' + next + ' of 4');
+        if (streakEl) {
+          streakEl.textContent = activeDays + ' active days logged';
+        }
+      });
+      frag.appendChild(cell);
+    });
+    heatmapEl.appendChild(frag);
+  }
+
+  /* Tools category segmented tabs */
+  var toolTabs = document.querySelectorAll('[data-tool-tab]');
+  var toolPanels = document.querySelectorAll('[data-tool-panel]');
+  toolTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-tool-tab');
+      toolTabs.forEach(function (t) {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      toolPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-tool-panel') !== target;
+      });
+    });
+  });
+
+  /* Copy email action */
+  if (copyBtn) {
     var resetTimer = null;
     copyBtn.addEventListener('click', function () {
       var email = copyBtn.getAttribute('data-email') || 'rjezmark@gmail.com';
@@ -102,35 +188,16 @@
       }
 
       function showCopied() {
-        copyLabel.textContent = 'Copied!';
+        copyBtn.textContent = 'Email copied';
         clearTimeout(resetTimer);
         resetTimer = setTimeout(function () {
-          copyLabel.textContent = 'Copy Email';
+          copyBtn.textContent = 'Copy email address';
         }, 2000);
       }
     });
   }
 
-  // Generate deterministic 16x4 mini activity heatmap for the Cadence preview card
-  var heatmapEl = document.getElementById('preview-heatmap');
-  if (heatmapEl) {
-    var pattern = [
-      1, 2, 0, 3, 2, 1, 4, 3, 2, 0, 1, 3, 4, 3, 2, 4,
-      2, 3, 2, 1, 4, 3, 2, 1, 3, 4, 2, 2, 3, 4, 3, 3,
-      0, 1, 3, 4, 3, 2, 1, 3, 4, 3, 1, 2, 4, 3, 4, 4,
-      2, 2, 4, 3, 2, 3, 4, 2, 1, 3, 4, 3, 2, 4, 3, 4
-    ];
-    var frag = document.createDocumentFragment();
-    pattern.forEach(function (level) {
-      var cell = document.createElement('span');
-      cell.className = 'heat-cell';
-      if (level > 0) cell.setAttribute('data-level', String(level));
-      frag.appendChild(cell);
-    });
-    heatmapEl.appendChild(frag);
-  }
-
-  // Dynamic footer year
+  /* Footer year */
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
