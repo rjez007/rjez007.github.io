@@ -578,6 +578,155 @@ button {
   color: var(--text);
 }
 
+/* Selected Work Gallery */
+.work-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.work-intro {
+  margin-top: 12px;
+}
+
+.work-stack {
+  border-top: 1px solid var(--border);
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.work-item[hidden] {
+  display: none;
+}
+
+.work-meta h3 {
+  margin-bottom: 10px;
+}
+
+.work-meta p {
+  margin-bottom: 14px;
+}
+
+.work-media {
+  display: grid;
+  gap: 16px;
+}
+
+.work-media-duo {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.work-media-banners,
+.work-media-single {
+  grid-template-columns: 1fr;
+}
+
+.media-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  text-align: left;
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.media-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.media-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(9, 13, 22, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 1;
+  max-width: min(1040px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lightbox-caption {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #f3f6fc;
+}
+
+.lightbox-close {
+  border: 1px solid rgba(243, 246, 252, 0.28);
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #f3f6fc;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.lightbox-close:hover {
+  background-color: rgba(29, 78, 216, 0.85);
+  border-color: transparent;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 52px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
 /* Cadence Section */
 .cadence-layout {
   display: grid;
@@ -715,10 +864,15 @@ button {
 @media (max-width: 900px) {
   .section-head,
   .ledger-row,
+  .work-item,
   .cadence-layout,
   .tools-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .work-media-duo {
+    grid-template-columns: 1fr;
   }
 
   .section-intro {

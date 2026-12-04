@@ -164,6 +164,70 @@
     });
   });
 
+  /* Selected Work category filter */
+  var workTabs = document.querySelectorAll('[data-work-filter]');
+  var workItems = document.querySelectorAll('[data-work-category]');
+  workTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var filter = tab.getAttribute('data-work-filter');
+      workTabs.forEach(function (t) {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      workItems.forEach(function (item) {
+        item.hidden = filter !== 'all' && item.getAttribute('data-work-category') !== filter;
+      });
+    });
+  });
+
+  /* Lightbox preview modal */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxTriggers = document.querySelectorAll('[data-lightbox-src]');
+  var lightboxClosers = document.querySelectorAll('[data-lightbox-close]');
+  var lastFocused = null;
+
+  function openLightbox(src, caption, alt) {
+    if (!lightbox || !lightboxImg) return;
+    lastFocused = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || '';
+    if (lightboxCaption) lightboxCaption.textContent = caption || '';
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lightboxImg) lightboxImg.src = '';
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  }
+
+  lightboxTriggers.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      openLightbox(
+        btn.getAttribute('data-lightbox-src'),
+        btn.getAttribute('data-lightbox-caption'),
+        img ? img.alt : ''
+      );
+    });
+  });
+
+  lightboxClosers.forEach(function (el) {
+    el.addEventListener('click', closeLightbox);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+
   /* Copy email action */
   if (copyBtn) {
     var resetTimer = null;
