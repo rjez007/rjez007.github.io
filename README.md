@@ -1,4 +1,4 @@
-# Rjez Portfolio (`rjez007.github.io`)
+# Jezmark Rozul — Portfolio (`rjez007.github.io`)
 
 Clean, minimal personal portfolio for a Digital Marketer, Administrative Assistant, and Virtual Assistant, featuring [Cadence (`task-habit-tracker`)](https://rjez007.github.io/task-habit-tracker/).
 
